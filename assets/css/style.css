@@ -44,8 +44,29 @@ button {
     border-radius: 4px;
     cursor: pointer;
 }
+button:hover {
+    background-color: #218838;
+}
 
 span {
     color: red;
-    font-size: 0.9em;
+    font-size: 12px;
+}
+
+select {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 8px 0 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 5px rgba(74, 144, 226, 0.4);
 }

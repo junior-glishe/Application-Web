@@ -1,39 +1,62 @@
 <?php include "configuration.php"; ?>
+<!DOCTYPE html>
+<html lang="fr">
 
-<h2>Ajouter un étudiant</h2>
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des étudiants</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
 
-<form action="traitement.php" method="POST">
-    Nom: <input type="text" name="nom" required><br>
-    Prénom: <input type="text" name="prenom" required><br>
+<body>
 
-    Filière:
-    <select name="filiere_id">
-        <?php
-        $res = $conn->query("SELECT * FROM filieres");
-        while ($row = $res->fetch_assoc()) {
-            echo "<option value='" . $row['id'] . "'>" . $row['nom'] . "</option>";
-        }
-        ?>
-    </select><br>
+    <h1>Gestion des étudiants</h1>
 
-    <button type="submit">Ajouter</button>
-</form>
 
-<hr>
 
-<h2>Liste des étudiants</h2>
+    <form id="formEtudiant" action="traitement.php" method="POST">
+        <label>Nom <span>*</span></label>
+        <input type="text" name="nom" id="nom">
 
-<?php
-$res = $conn->query("
+        <label>Prénom <span>*</span></label>
+        <input type="text" name="prenom" id="prenom">
+
+        <label>Filière <span>*</span></label>
+        <select name="filiere_id">
+            <?php
+            $res = $conn->query("SELECT * FROM filieres");
+            while ($row = $res->fetch_assoc()) {
+                echo "<option value='" . $row['id'] . "'>" . $row['nom'] . "</option>";
+            }
+            ?>
+        </select>
+
+        <button type="submit">Ajouter</button>
+    </form>
+
+    <hr>
+
+    <h2>Liste des étudiants</h2>
+
+    <?php
+    $res = $conn->query("
 SELECT etudiants.*, filieres.nom AS filiere 
 FROM etudiants 
 JOIN filieres ON etudiants.filiere_id = filieres.id
 ");
 
-while ($row = $res->fetch_assoc()) {
-    echo $row['nom'] . " " . $row['prenom'] . " (" . $row['filiere'] . ") ";
+    while ($row = $res->fetch_assoc()) {
+        echo "<p>";
+        echo $row['nom'] . " " . $row['prenom'] . " (" . $row['filiere'] . ") ";
 
-    echo "<a href='update.php?id=" . $row['id'] . "'>Modifier</a> ";
-    echo "<a href='delete.php?id=" . $row['id'] . "'>Supprimer</a><br>";
-}
-?>
+        echo "<a href='update.php?id=" . $row['id'] . "'>Modifier</a> ";
+        echo "<a href='delete.php?id=" . $row['id'] . "' onclick='return confirmerSuppression()'>Supprimer</a>";
+        echo "</p>";
+    }
+    ?>
+
+    <script src="assets/js/script.js"></script>
+
+</body>
+
+</html>

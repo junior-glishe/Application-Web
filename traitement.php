@@ -1,5 +1,5 @@
 <?php
-include "config.php";
+include "configuration.php";
 
 $nom = $_POST['nom'];
 $prenom = $_POST['prenom'];
